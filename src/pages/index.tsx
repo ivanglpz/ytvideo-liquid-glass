@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 type YouTubePlayer = {
@@ -89,12 +90,26 @@ declare global {
   }
 }
 
-export default function AppleStyleYouTubePlayer() {
+const AppleStyleYouTubePlayer = () => {
   const iframeRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const rafId = useRef<number | null>(null);
+  const [isLandscape, setIsLandscape] = useState(
+    window.matchMedia("(orientation: landscape)").matches
+  );
 
-  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsLandscape(e.matches);
+    };
+    const mql = window.matchMedia("(orientation: landscape)");
+    mql.addEventListener("change", onChange);
+
+    return () => {
+      mql.removeEventListener("change", onChange);
+    };
+  }, []);
+  // const [ready, setReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState<number | null>(null);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -123,7 +138,7 @@ export default function AppleStyleYouTubePlayer() {
         },
         events: {
           onReady: (event) => {
-            setReady(true);
+            // setReady(true);
             setDuration(event.target.getDuration());
             setTitle(event.target.videoTitle);
             setCurrentTime(event.target.getCurrentTime());
@@ -177,6 +192,25 @@ export default function AppleStyleYouTubePlayer() {
     return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
+  if (!isLandscape) {
+    return (
+      <div
+        style={{
+          height: "100vh",
+          width: "100vw",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          background: "black",
+          color: "white",
+          textAlign: "center",
+          padding: 20,
+        }}
+      >
+        Por favor gira tu dispositivo a orientación horizontal para continuar
+      </div>
+    );
+  }
   return (
     <div className="relative flex flex-col bg-red-400 h-screen w-screen">
       <div ref={iframeRef} className="h-full w-full bg-black" />
@@ -207,4 +241,12 @@ export default function AppleStyleYouTubePlayer() {
       </div>
     </div>
   );
+};
+
+const PreviewVideo = dynamic(Promise.resolve(AppleStyleYouTubePlayer), {
+  ssr: false,
+});
+
+export default function Page() {
+  return <PreviewVideo />;
 }
