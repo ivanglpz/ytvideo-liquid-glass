@@ -1,6 +1,9 @@
 "use client";
 
+import { Slider } from "@/components/ui/slider";
+import { YouTubeEmbed } from "@next/third-parties/google";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 
 type YouTubePlayer = {
@@ -97,7 +100,10 @@ const AppleStyleYouTubePlayer = () => {
   const iframeRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const rafId = useRef<number | null>(null);
+  const router = useRouter();
 
+  const videoID =
+    typeof router?.query?.v === "string" ? router?.query?.v : "HK6y8DAPN_0";
   const [initialPreview, setinitialPreview] = useState(true);
   const [isLandscape, setIsLandscape] = useState(
     window.matchMedia("(orientation: landscape)").matches
@@ -131,14 +137,14 @@ const AppleStyleYouTubePlayer = () => {
     if (!iframeRef.current) return;
 
     playerRef.current = new window.YT.Player(iframeRef.current, {
-      videoId: "L4p2gN2CzsA",
+      videoId: videoID,
       playerVars: {
         controls: 0,
         modestbranding: 1,
         rel: 0,
         autoplay: 0,
         loop: 1,
-        playlist: "L4p2gN2CzsA",
+        playlist: videoID,
       },
       events: {
         onReady: (event) => {
@@ -161,7 +167,7 @@ const AppleStyleYouTubePlayer = () => {
     } else {
       initPlayer();
     }
-  }, [isLandscape]);
+  }, [isLandscape, videoID]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -228,14 +234,19 @@ const AppleStyleYouTubePlayer = () => {
         className="h-full w-full bg-black select-none pointer-events-none"
       />
       {initialPreview ? (
-        <div className="absolute bg-black w-full h-full"></div>
+        <div className="absolute bg-black w-full h-full">
+          <YouTubeEmbed
+            videoid={videoID}
+            height={100}
+            params={`controls=0&modestbranding=1&rel=0&autoplay=0&loop=1&playlist=${videoID}`}
+            width={100}
+            style="height:100%; width:100%"
+          />
+        </div>
       ) : null}
       <div className="absolute  inset-0 flex flex-col justify-center items-center p-4 bg-black/60 pointer-events-none">
-        <div className=" absolute top-10 left-10 flex flex-row gap-4">
-          <button
-            onClick={togglePlay}
-            className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
-          >
+        <section className=" absolute top-10  h-[54px]  left-10 flex flex-row gap-4">
+          <button className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
             <svg
               width="20"
               height="20"
@@ -251,10 +262,7 @@ const AppleStyleYouTubePlayer = () => {
             </svg>
           </button>
           <div className=" bg-white/20 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
-            <button
-              onClick={togglePlay}
-              className="flex justify-center items-center rounded-full  transition"
-            >
+            <button className="flex justify-center items-center rounded-full  transition">
               <svg
                 width="33"
                 height="33"
@@ -276,10 +284,7 @@ const AppleStyleYouTubePlayer = () => {
                 />
               </svg>
             </button>
-            <button
-              onClick={togglePlay}
-              className="flex justify-center items-center rounded-full  transition"
-            >
+            <button className="flex justify-center items-center rounded-full  transition">
               <svg
                 width="33"
                 height="33"
@@ -297,10 +302,7 @@ const AppleStyleYouTubePlayer = () => {
                 />
               </svg>
             </button>
-            <button
-              onClick={togglePlay}
-              className="flex justify-center items-center rounded-full  transition"
-            >
+            <button className="flex justify-center items-center rounded-full  transition">
               <svg
                 width="33"
                 height="33"
@@ -315,7 +317,43 @@ const AppleStyleYouTubePlayer = () => {
               </svg>
             </button>
           </div>
-        </div>
+        </section>
+        <section className=" absolute top-10 right-10">
+          <div className=" bg-white/20  h-[54px] min-w-[13rem] p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+            <Slider defaultValue={[33]} max={100} step={1} />
+            <svg
+              width="33"
+              height="33"
+              viewBox="0 0 33 33"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="scale-120"
+            >
+              <path
+                d="M5.71726 19.1534C5.23611 18.3519 4.98193 17.4346 4.98193 16.4997C4.98193 15.5648 5.23611 14.6475 5.71726 13.8459C5.86513 13.5991 6.063 13.386 6.29814 13.2203C6.53329 13.0545 6.80051 12.9398 7.08264 12.8834L9.41051 12.4173C9.54934 12.3898 9.67455 12.3156 9.76527 12.2069L12.6088 8.7928C14.234 6.8403 15.048 5.86543 15.7726 6.12805C16.4973 6.39068 16.5 7.66118 16.5 10.2022V22.7999C16.5 25.3396 16.5 26.6087 15.774 26.8727C15.0494 27.1339 14.2354 26.1591 12.6101 24.2079L9.76251 20.7924C9.67215 20.6841 9.54747 20.6098 9.40914 20.5821L7.08126 20.1159C6.79914 20.0596 6.53191 19.9449 6.29677 19.7791C6.06162 19.6133 5.86513 19.4002 5.71726 19.1534Z"
+                fill="white"
+              />
+              <path
+                d="M22.8462 10.1543C24.4632 11.9194 25.3757 14.3107 25.3846 16.807C25.3935 19.3034 24.4982 21.7024 22.8939 23.4812"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M26 9C27.9111 11.1191 28.9894 13.9901 28.9999 16.9871C29.0105 19.9842 27.9524 22.8644 26.0563 25"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M20 12C21.274 13.192 21.9929 14.8069 21.9999 16.4928C22.007 18.1786 21.3016 19.7987 20.0376 21"
+                stroke="white"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        </section>
         <div className="flex flex-row gap-12">
           <button
             onClick={togglePlay}
