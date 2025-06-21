@@ -479,8 +479,8 @@ const AppleStyleYouTubePlayer = () => {
             <div className="flex flex-col w-full gap-6">
               <header className="flex flex-row justify-between">
                 <div>
-                  <p>You Tube Liquid Glass</p>
-                  <h1 className="font-bold text-xl">{title}</h1>
+                  <p className="textwhite">You Tube Liquid Glass</p>
+                  <h1 className="font-bold text-xl text-white">{title}</h1>
                 </div>
                 <div className=" bg-white/20  h-[54px] min-w-[12rem]  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <svg
