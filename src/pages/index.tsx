@@ -207,7 +207,7 @@ const AppleStyleYouTubePlayer = () => {
           padding: 20,
         }}
       >
-        Por favor gira tu dispositivo a orientación horizontal para continuar
+        Please rotate your device to landscape orientation to continue.
       </div>
     );
   }
