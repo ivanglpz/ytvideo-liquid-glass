@@ -115,48 +115,48 @@ const AppleStyleYouTubePlayer = () => {
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [title, setTitle] = useState<string | null>(null);
 
+  const loadYouTubeAPI = () => {
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+    document.body.appendChild(script);
+  };
+
+  const initPlayer = () => {
+    if (!iframeRef.current) return;
+
+    playerRef.current = new window.YT.Player(iframeRef.current, {
+      videoId: "L4p2gN2CzsA",
+      playerVars: {
+        controls: 0,
+        modestbranding: 1,
+        rel: 0,
+        autoplay: 1,
+        loop: 1,
+        playlist: "L4p2gN2CzsA",
+      },
+      events: {
+        onReady: (event) => {
+          // setReady(true);
+          setDuration(event.target.getDuration());
+          setTitle(event.target.videoTitle);
+          setCurrentTime(event.target.getCurrentTime());
+        },
+        onStateChange: (event) => {
+          setIsPlaying(event.data === window.YT.PlayerState.PLAYING);
+        },
+      },
+    });
+  };
   useEffect(() => {
-    const loadYouTubeAPI = () => {
-      const script = document.createElement("script");
-      script.src = "https://www.youtube.com/iframe_api";
-      script.async = true;
-      document.body.appendChild(script);
-    };
-
-    const initPlayer = () => {
-      if (!iframeRef.current) return;
-
-      playerRef.current = new window.YT.Player(iframeRef.current, {
-        videoId: "L4p2gN2CzsA",
-        playerVars: {
-          controls: 0,
-          modestbranding: 1,
-          rel: 0,
-          autoplay: 1,
-          loop: 1,
-          playlist: "L4p2gN2CzsA",
-        },
-        events: {
-          onReady: (event) => {
-            // setReady(true);
-            setDuration(event.target.getDuration());
-            setTitle(event.target.videoTitle);
-            setCurrentTime(event.target.getCurrentTime());
-          },
-          onStateChange: (event) => {
-            setIsPlaying(event.data === window.YT.PlayerState.PLAYING);
-          },
-        },
-      });
-    };
-
+    if (!isLandscape) return;
     if (!window.YT || !window.YT.Player) {
       loadYouTubeAPI();
       window.onYouTubeIframeAPIReady = initPlayer;
     } else {
       initPlayer();
     }
-  }, []);
+  }, [isLandscape]);
 
   useEffect(() => {
     const updateTime = () => {
