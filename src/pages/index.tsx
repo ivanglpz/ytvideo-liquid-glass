@@ -3,17 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 type YouTubePlayer = {
-  // Control de reproducción
   playVideo: () => void;
   pauseVideo: () => void;
   stopVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
 
-  // Información de duración y tiempo
   getDuration: () => number;
   getCurrentTime: () => number;
 
-  // Información del video
   getVideoUrl: () => string;
   getVideoEmbedCode: () => string;
   getVideoData: () => {
@@ -24,7 +21,6 @@ type YouTubePlayer = {
   };
   videoTitle: string | null;
 
-  // Estado y calidad
   getPlayerState: () => number;
   getPlaybackQuality: () => string;
   setPlaybackQuality: (quality: string) => void;
@@ -32,14 +28,12 @@ type YouTubePlayer = {
   getPlaybackRate: () => number;
   setPlaybackRate: (rate: number) => void;
 
-  // Volumen y mute
   getVolume: () => number;
   setVolume: (volume: number) => void;
   mute: () => void;
   unMute: () => void;
   isMuted: () => boolean;
 
-  // Playlist
   getPlaylist: () => string[];
   getPlaylistIndex: () => number;
   cuePlaylist: (
@@ -55,12 +49,10 @@ type YouTubePlayer = {
   nextVideo: () => void;
   previousVideo: () => void;
 
-  // Buffer y carga
   getVideoBytesLoaded: () => number;
   getVideoBytesTotal: () => number;
   getVideoLoadedFraction: () => number;
 
-  // Información adicional
   isVideoInfoVisible: () => boolean;
   showVideoInfo: () => void;
   hideVideoInfo: () => void;
@@ -82,7 +74,6 @@ type PlayerOptions = {
   };
 };
 
-// Declarar solo lo necesario en `window`
 declare global {
   interface Window {
     YT: {
@@ -101,11 +92,14 @@ declare global {
 export default function AppleStyleYouTubePlayer() {
   const iframeRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
+  const rafId = useRef<number | null>(null);
 
   const [ready, setReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState<number | null>(null);
+  const [currentTime, setCurrentTime] = useState<number>(0);
   const [title, setTitle] = useState<string | null>(null);
+
   useEffect(() => {
     const loadYouTubeAPI = () => {
       const script = document.createElement("script");
@@ -125,28 +119,16 @@ export default function AppleStyleYouTubePlayer() {
           rel: 0,
           autoplay: 1,
           loop: 1,
-          playlist: "L4p2gN2CzsA", // necesario para loop
+          playlist: "L4p2gN2CzsA",
         },
         events: {
           onReady: (event) => {
-            console.log(event.target, "ON READY");
-            console.log(
-              "Tiempo actual: " +
-                event.target.getCurrentTime().toFixed(2) +
-                " segundos"
-            );
-
             setReady(true);
             setDuration(event.target.getDuration());
-            setTitle(event?.target?.videoTitle);
+            setTitle(event.target.videoTitle);
+            setCurrentTime(event.target.getCurrentTime());
           },
           onStateChange: (event) => {
-            console.log(
-              "Tiempo actual: " +
-                event.target.getCurrentTime().toFixed(2) +
-                " segundos"
-            );
-
             setIsPlaying(event.data === window.YT.PlayerState.PLAYING);
           },
         },
@@ -161,13 +143,32 @@ export default function AppleStyleYouTubePlayer() {
     }
   }, []);
 
+  useEffect(() => {
+    const updateTime = () => {
+      if (playerRef.current && isPlaying) {
+        setCurrentTime(playerRef.current.getCurrentTime());
+        rafId.current = requestAnimationFrame(updateTime);
+      }
+    };
+
+    if (isPlaying) {
+      rafId.current = requestAnimationFrame(updateTime);
+    } else if (rafId.current !== null) {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = null;
+    }
+
+    return () => {
+      if (rafId.current !== null) {
+        cancelAnimationFrame(rafId.current);
+      }
+    };
+  }, [isPlaying]);
+
   const togglePlay = () => {
     if (!playerRef.current) return;
-    if (isPlaying) {
-      playerRef.current.pauseVideo();
-    } else {
-      playerRef.current.playVideo();
-    }
+    if (isPlaying) playerRef.current.pauseVideo();
+    else playerRef.current.playVideo();
   };
 
   const formatDuration = (seconds: number): string => {
@@ -193,7 +194,16 @@ export default function AppleStyleYouTubePlayer() {
         >
           {isPlaying ? "⏸ Pausar" : "▶️ Reproducir"}
         </button>
-        <p className="capitalize">{title}</p>
+
+        <div
+          className="mt-2 text-white pointer-events-auto"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {formatDuration(currentTime)}
+        </div>
+
+        <p className="capitalize mt-1 pointer-events-auto">{title}</p>
       </div>
     </div>
   );
