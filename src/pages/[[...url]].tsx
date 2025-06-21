@@ -539,7 +539,11 @@ const AppleStyleYouTubePlayer = () => {
                 </div>
               </header>
               <div className="w-full">
-                <Slider defaultValue={[currentTime]} max={duration} step={1} />
+                <Slider
+                  defaultValue={[currentTime]}
+                  max={Number(duration)}
+                  step={1}
+                />
               </div>
               <div className="flex flex-row gap-4 w-fit">
                 <div className=" bg-white/20  h-[54px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
