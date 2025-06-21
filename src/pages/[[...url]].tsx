@@ -6,6 +6,13 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 
+import { Inter } from "next/font/google";
+
+const geistSans = Inter({
+  variable: "--font-inter-sans",
+  subsets: ["latin"],
+});
+
 type YouTubePlayer = {
   playVideo: () => void;
   pauseVideo: () => void;
@@ -229,7 +236,9 @@ const AppleStyleYouTubePlayer = () => {
     );
   }
   return (
-    <div className="relative flex flex-col bg-red-400 h-screen w-screen">
+    <div
+      className={`${geistSans.className} relative flex flex-col h-screen w-screen`}
+    >
       <div
         ref={iframeRef}
         className="h-full w-full bg-black select-none pointer-events-none"
@@ -260,8 +269,8 @@ const AppleStyleYouTubePlayer = () => {
       <div
         className={
           showUI
-            ? "absolute inset-0 z-40 flex flex-col justify-center items-center p-4 bg-black/60"
-            : "absolute inset-0 z-40 flex flex-col justify-center items-center p-4"
+            ? "absolute inset-0 z-40 flex flex-col h-full justify-between items-start p-6 bg-black/60"
+            : "absolute inset-0 z-40 flex flex-col h-full justify-between items-center p-6"
         }
         onClick={(e) => {
           if (e.target === e.currentTarget) {
@@ -270,117 +279,120 @@ const AppleStyleYouTubePlayer = () => {
         }}
       >
         {showUI ? (
-          <div onClick={() => {}}>
-            <section className=" absolute top-10  h-[54px]  left-10 flex flex-row gap-4">
-              <button className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 55 55"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="scale-140"
-                >
-                  <path
-                    d="M27.5 30.7077L16.2708 41.9368C15.8507 42.357 15.316 42.5671 14.6667 42.5671C14.0174 42.5671 13.4826 42.357 13.0625 41.9368C12.6424 41.5167 12.4323 40.982 12.4323 40.3327C12.4323 39.6834 12.6424 39.1487 13.0625 38.7285L24.2917 27.4993L13.0625 16.2702C12.6424 15.85 12.4323 15.3153 12.4323 14.666C12.4323 14.0167 12.6424 13.482 13.0625 13.0618C13.4826 12.6417 14.0174 12.4316 14.6667 12.4316C15.316 12.4316 15.8507 12.6417 16.2708 13.0618L27.5 24.291L38.7292 13.0618C39.1493 12.6417 39.684 12.4316 40.3333 12.4316C40.9826 12.4316 41.5174 12.6417 41.9375 13.0618C42.3576 13.482 42.5677 14.0167 42.5677 14.666C42.5677 15.3153 42.3576 15.85 41.9375 16.2702L30.7083 27.4993L41.9375 38.7285C42.3576 39.1487 42.5677 39.6834 42.5677 40.3327C42.5677 40.982 42.3576 41.5167 41.9375 41.9368C41.5174 42.357 40.9826 42.5671 40.3333 42.5671C39.684 42.5671 39.1493 42.357 38.7292 41.9368L27.5 30.7077Z"
-                    fill="white"
-                  />
-                </svg>
-              </button>
-              <div className=" bg-white/20 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
-                <button className="flex justify-center items-center rounded-full  transition">
+          <>
+            <div className="flex flex-row justify-between w-full">
+              <section className="  top-10  h-[54px]  left-10 flex flex-row gap-4">
+                <button className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 55 55"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="scale-140"
+                  >
+                    <path
+                      d="M27.5 30.7077L16.2708 41.9368C15.8507 42.357 15.316 42.5671 14.6667 42.5671C14.0174 42.5671 13.4826 42.357 13.0625 41.9368C12.6424 41.5167 12.4323 40.982 12.4323 40.3327C12.4323 39.6834 12.6424 39.1487 13.0625 38.7285L24.2917 27.4993L13.0625 16.2702C12.6424 15.85 12.4323 15.3153 12.4323 14.666C12.4323 14.0167 12.6424 13.482 13.0625 13.0618C13.4826 12.6417 14.0174 12.4316 14.6667 12.4316C15.316 12.4316 15.8507 12.6417 16.2708 13.0618L27.5 24.291L38.7292 13.0618C39.1493 12.6417 39.684 12.4316 40.3333 12.4316C40.9826 12.4316 41.5174 12.6417 41.9375 13.0618C42.3576 13.482 42.5677 14.0167 42.5677 14.666C42.5677 15.3153 42.3576 15.85 41.9375 16.2702L30.7083 27.4993L41.9375 38.7285C42.3576 39.1487 42.5677 39.6834 42.5677 40.3327C42.5677 40.982 42.3576 41.5167 41.9375 41.9368C41.5174 42.357 40.9826 42.5671 40.3333 42.5671C39.684 42.5671 39.1493 42.357 38.7292 41.9368L27.5 30.7077Z"
+                      fill="white"
+                    />
+                  </svg>
+                </button>
+                <div className=" bg-white/20 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <button className="flex justify-center items-center rounded-full  transition">
+                    <svg
+                      width="33"
+                      height="33"
+                      viewBox="0 0 33 33"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M25.5 17.625H17.25C16.4216 17.625 15.75 18.2966 15.75 19.125V23.625C15.75 24.4534 16.4216 25.125 17.25 25.125H25.5C26.3284 25.125 27 24.4534 27 23.625V19.125C27 18.2966 26.3284 17.625 25.5 17.625Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M13.5 11.624V14.3135L10.2802 11.0938L9.21974 12.1543L12.4395 15.374H9.74999V16.874H15V11.624H13.5Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M14.25 20.6231H7.5C7.10218 20.6231 6.72064 20.465 6.43934 20.1837C6.15804 19.9024 6 19.5209 6 19.1231V9.37305C6 8.97522 6.15804 8.59369 6.43934 8.31239C6.72064 8.03108 7.10218 7.87305 7.5 7.87305H24C24.3978 7.87305 24.7794 8.03108 25.0607 8.31239C25.342 8.59369 25.5 8.97522 25.5 9.37305V16.1231H24V9.37305H7.5V19.1231H14.25V20.6231Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </button>
+                  <button className="flex justify-center items-center rounded-full  transition">
+                    <svg
+                      width="33"
+                      height="33"
+                      viewBox="0 0 33 33"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M9.04301 9.32787L23.8889 9.4268V20.3772H20.7222V22.4282H26V7.55859H7V22.4282H12.2778V20.3772H9.11111L9.04301 9.32787Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M20.7542 25.4427L16.2107 18.834L11.6673 25.4427H20.7542Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </button>
+                  <button className="flex justify-center items-center rounded-full  transition">
+                    <svg
+                      width="33"
+                      height="33"
+                      viewBox="0 0 33 33"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15.7488 6.30743C15.9481 6.11058 16.2183 6 16.5 6C16.7817 6 17.0519 6.11058 17.2512 6.30743L20.4387 9.45746C20.6322 9.6555 20.7393 9.92073 20.7369 10.196C20.7345 10.4714 20.6227 10.7347 20.4257 10.9294C20.2287 11.1241 19.9623 11.2345 19.6837 11.2369C19.4051 11.2393 19.1367 11.1334 18.9363 10.9422L17.5625 9.58451V19.6499C17.5625 19.9284 17.4506 20.1955 17.2513 20.3924C17.052 20.5893 16.7818 20.6999 16.5 20.6999C16.2182 20.6999 15.948 20.5893 15.7487 20.3924C15.5494 20.1955 15.4375 19.9284 15.4375 19.6499V9.58451L14.0637 10.9422C13.8633 11.1334 13.5949 11.2393 13.3163 11.2369C13.0377 11.2345 12.7713 11.1241 12.5743 10.9294C12.3773 10.7347 12.2655 10.4714 12.2631 10.196C12.2607 9.92073 12.3678 9.6555 12.5613 9.45746L15.7488 6.30743ZM8 15.4499C8 14.8929 8.22388 14.3588 8.6224 13.9649C9.02091 13.5711 9.56141 13.3499 10.125 13.3499H12.25C12.5318 13.3499 12.802 13.4605 13.0013 13.6574C13.2006 13.8543 13.3125 14.1214 13.3125 14.3999C13.3125 14.6783 13.2006 14.9454 13.0013 15.1423C12.802 15.3393 12.5318 15.4499 12.25 15.4499H10.125V24.9H22.875V15.4499H20.75C20.4682 15.4499 20.198 15.3393 19.9987 15.1423C19.7994 14.9454 19.6875 14.6783 19.6875 14.3999C19.6875 14.1214 19.7994 13.8543 19.9987 13.6574C20.198 13.4605 20.4682 13.3499 20.75 13.3499H22.875C23.4386 13.3499 23.9791 13.5711 24.3776 13.9649C24.7761 14.3588 25 14.8929 25 15.4499V24.9C25 25.4569 24.7761 25.9911 24.3776 26.3849C23.9791 26.7787 23.4386 27 22.875 27H10.125C9.56141 27 9.02091 26.7787 8.6224 26.3849C8.22388 25.9911 8 25.4569 8 24.9V15.4499Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </section>
+              <section className="  top-10 right-10">
+                <div className=" bg-white/20  h-[54px] min-w-[13rem] p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <Slider defaultValue={[33]} max={100} step={1} />
                   <svg
                     width="33"
                     height="33"
                     viewBox="0 0 33 33"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
+                    className="scale-120"
                   >
                     <path
-                      d="M25.5 17.625H17.25C16.4216 17.625 15.75 18.2966 15.75 19.125V23.625C15.75 24.4534 16.4216 25.125 17.25 25.125H25.5C26.3284 25.125 27 24.4534 27 23.625V19.125C27 18.2966 26.3284 17.625 25.5 17.625Z"
+                      d="M5.71726 19.1534C5.23611 18.3519 4.98193 17.4346 4.98193 16.4997C4.98193 15.5648 5.23611 14.6475 5.71726 13.8459C5.86513 13.5991 6.063 13.386 6.29814 13.2203C6.53329 13.0545 6.80051 12.9398 7.08264 12.8834L9.41051 12.4173C9.54934 12.3898 9.67455 12.3156 9.76527 12.2069L12.6088 8.7928C14.234 6.8403 15.048 5.86543 15.7726 6.12805C16.4973 6.39068 16.5 7.66118 16.5 10.2022V22.7999C16.5 25.3396 16.5 26.6087 15.774 26.8727C15.0494 27.1339 14.2354 26.1591 12.6101 24.2079L9.76251 20.7924C9.67215 20.6841 9.54747 20.6098 9.40914 20.5821L7.08126 20.1159C6.79914 20.0596 6.53191 19.9449 6.29677 19.7791C6.06162 19.6133 5.86513 19.4002 5.71726 19.1534Z"
                       fill="white"
                     />
                     <path
-                      d="M13.5 11.624V14.3135L10.2802 11.0938L9.21974 12.1543L12.4395 15.374H9.74999V16.874H15V11.624H13.5Z"
-                      fill="white"
+                      d="M22.8462 10.1543C24.4632 11.9194 25.3757 14.3107 25.3846 16.807C25.3935 19.3034 24.4982 21.7024 22.8939 23.4812"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeLinecap="round"
                     />
                     <path
-                      d="M14.25 20.6231H7.5C7.10218 20.6231 6.72064 20.465 6.43934 20.1837C6.15804 19.9024 6 19.5209 6 19.1231V9.37305C6 8.97522 6.15804 8.59369 6.43934 8.31239C6.72064 8.03108 7.10218 7.87305 7.5 7.87305H24C24.3978 7.87305 24.7794 8.03108 25.0607 8.31239C25.342 8.59369 25.5 8.97522 25.5 9.37305V16.1231H24V9.37305H7.5V19.1231H14.25V20.6231Z"
-                      fill="white"
+                      d="M26 9C27.9111 11.1191 28.9894 13.9901 28.9999 16.9871C29.0105 19.9842 27.9524 22.8644 26.0563 25"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M20 12C21.274 13.192 21.9929 14.8069 21.9999 16.4928C22.007 18.1786 21.3016 19.7987 20.0376 21"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeLinecap="round"
                     />
                   </svg>
-                </button>
-                <button className="flex justify-center items-center rounded-full  transition">
-                  <svg
-                    width="33"
-                    height="33"
-                    viewBox="0 0 33 33"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M9.04301 9.32787L23.8889 9.4268V20.3772H20.7222V22.4282H26V7.55859H7V22.4282H12.2778V20.3772H9.11111L9.04301 9.32787Z"
-                      fill="white"
-                    />
-                    <path
-                      d="M20.7542 25.4427L16.2107 18.834L11.6673 25.4427H20.7542Z"
-                      fill="white"
-                    />
-                  </svg>
-                </button>
-                <button className="flex justify-center items-center rounded-full  transition">
-                  <svg
-                    width="33"
-                    height="33"
-                    viewBox="0 0 33 33"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M15.7488 6.30743C15.9481 6.11058 16.2183 6 16.5 6C16.7817 6 17.0519 6.11058 17.2512 6.30743L20.4387 9.45746C20.6322 9.6555 20.7393 9.92073 20.7369 10.196C20.7345 10.4714 20.6227 10.7347 20.4257 10.9294C20.2287 11.1241 19.9623 11.2345 19.6837 11.2369C19.4051 11.2393 19.1367 11.1334 18.9363 10.9422L17.5625 9.58451V19.6499C17.5625 19.9284 17.4506 20.1955 17.2513 20.3924C17.052 20.5893 16.7818 20.6999 16.5 20.6999C16.2182 20.6999 15.948 20.5893 15.7487 20.3924C15.5494 20.1955 15.4375 19.9284 15.4375 19.6499V9.58451L14.0637 10.9422C13.8633 11.1334 13.5949 11.2393 13.3163 11.2369C13.0377 11.2345 12.7713 11.1241 12.5743 10.9294C12.3773 10.7347 12.2655 10.4714 12.2631 10.196C12.2607 9.92073 12.3678 9.6555 12.5613 9.45746L15.7488 6.30743ZM8 15.4499C8 14.8929 8.22388 14.3588 8.6224 13.9649C9.02091 13.5711 9.56141 13.3499 10.125 13.3499H12.25C12.5318 13.3499 12.802 13.4605 13.0013 13.6574C13.2006 13.8543 13.3125 14.1214 13.3125 14.3999C13.3125 14.6783 13.2006 14.9454 13.0013 15.1423C12.802 15.3393 12.5318 15.4499 12.25 15.4499H10.125V24.9H22.875V15.4499H20.75C20.4682 15.4499 20.198 15.3393 19.9987 15.1423C19.7994 14.9454 19.6875 14.6783 19.6875 14.3999C19.6875 14.1214 19.7994 13.8543 19.9987 13.6574C20.198 13.4605 20.4682 13.3499 20.75 13.3499H22.875C23.4386 13.3499 23.9791 13.5711 24.3776 13.9649C24.7761 14.3588 25 14.8929 25 15.4499V24.9C25 25.4569 24.7761 25.9911 24.3776 26.3849C23.9791 26.7787 23.4386 27 22.875 27H10.125C9.56141 27 9.02091 26.7787 8.6224 26.3849C8.22388 25.9911 8 25.4569 8 24.9V15.4499Z"
-                      fill="white"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </section>
-            <section className=" absolute top-10 right-10">
-              <div className=" bg-white/20  h-[54px] min-w-[13rem] p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
-                <Slider defaultValue={[33]} max={100} step={1} />
-                <svg
-                  width="33"
-                  height="33"
-                  viewBox="0 0 33 33"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="scale-120"
-                >
-                  <path
-                    d="M5.71726 19.1534C5.23611 18.3519 4.98193 17.4346 4.98193 16.4997C4.98193 15.5648 5.23611 14.6475 5.71726 13.8459C5.86513 13.5991 6.063 13.386 6.29814 13.2203C6.53329 13.0545 6.80051 12.9398 7.08264 12.8834L9.41051 12.4173C9.54934 12.3898 9.67455 12.3156 9.76527 12.2069L12.6088 8.7928C14.234 6.8403 15.048 5.86543 15.7726 6.12805C16.4973 6.39068 16.5 7.66118 16.5 10.2022V22.7999C16.5 25.3396 16.5 26.6087 15.774 26.8727C15.0494 27.1339 14.2354 26.1591 12.6101 24.2079L9.76251 20.7924C9.67215 20.6841 9.54747 20.6098 9.40914 20.5821L7.08126 20.1159C6.79914 20.0596 6.53191 19.9449 6.29677 19.7791C6.06162 19.6133 5.86513 19.4002 5.71726 19.1534Z"
-                    fill="white"
-                  />
-                  <path
-                    d="M22.8462 10.1543C24.4632 11.9194 25.3757 14.3107 25.3846 16.807C25.3935 19.3034 24.4982 21.7024 22.8939 23.4812"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M26 9C27.9111 11.1191 28.9894 13.9901 28.9999 16.9871C29.0105 19.9842 27.9524 22.8644 26.0563 25"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M20 12C21.274 13.192 21.9929 14.8069 21.9999 16.4928C22.007 18.1786 21.3016 19.7987 20.0376 21"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-            </section>
-            <div className="flex flex-row gap-12">
+                </div>
+              </section>
+            </div>
+
+            <div className="flex flex-row w-full justify-center gap-12">
               <button
                 onClick={togglePlay}
                 className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
@@ -402,7 +414,7 @@ const AppleStyleYouTubePlayer = () => {
               </button>
               <button
                 onClick={togglePlay}
-                className=" bg-white/20 scale-180 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
+                className=" bg-white/20 scale-160 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
               >
                 {isPlaying ? (
                   <svg
@@ -464,7 +476,84 @@ const AppleStyleYouTubePlayer = () => {
                 </svg>
               </button>
             </div>
-          </div>
+            <div className="flex flex-col w-full gap-6">
+              <header className="flex flex-row justify-between">
+                <div>
+                  <p>You Tube Liquid Glass</p>
+                  <h1 className="font-bold text-xl">{title}</h1>
+                </div>
+                <div className=" bg-white/20  h-[54px] min-w-[12rem]  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <svg
+                    width="25"
+                    height="25"
+                    viewBox="0 0 33 33"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12.375 30.25C12.0103 30.25 11.6606 30.1051 11.4027 29.8473C11.1449 29.5894 11 29.2397 11 28.875V24.75H5.5C4.77065 24.75 4.07118 24.4603 3.55546 23.9445C3.03973 23.4288 2.75 22.7293 2.75 22V5.5C2.75 4.77065 3.03973 4.07118 3.55546 3.55546C4.07118 3.03973 4.77065 2.75 5.5 2.75H27.5C28.2293 2.75 28.9288 3.03973 29.4445 3.55546C29.9603 4.07118 30.25 4.77065 30.25 5.5V22C30.25 22.7293 29.9603 23.4288 29.4445 23.9445C28.9288 24.4603 28.2293 24.75 27.5 24.75H19.1125L14.025 29.8512C13.75 30.1125 13.4062 30.25 13.0625 30.25H12.375ZM13.75 22V26.235L17.985 22H27.5V5.5H5.5V22H13.75ZM8.25 9.625H24.75V12.375H8.25V9.625ZM8.25 15.125H20.625V17.875H8.25V15.125Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <svg
+                    width="25"
+                    height="25"
+                    viewBox="0 0 33 33"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M3.78125 13.665V19.3355M8.86875 9.41217V23.5884M13.9562 4.45117V28.5494M19.0438 9.8068V23.1938M24.1312 13.1535V19.847M29.2188 15.0827V17.9179"
+                      stroke="white"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <svg
+                    width="25"
+                    height="25"
+                    viewBox="0 0 33 33"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M21.0182 14.9466L17.9566 19.8128C17.8314 19.9864 17.6791 20.1387 17.5055 20.264C17.0864 20.5563 16.5689 20.6716 16.0654 20.5848C15.5619 20.498 15.1129 20.2161 14.8159 19.8003C14.5189 19.3845 14.3979 18.8684 14.4791 18.3639C14.5603 17.8594 14.8371 17.4073 15.2496 17.1058L20.1158 14.0442C20.2264 13.9671 20.358 13.9258 20.4929 13.9258C20.6277 13.9258 20.7593 13.9671 20.8699 14.0442C21.0088 14.1445 21.1024 14.2957 21.1302 14.4648C21.158 14.6339 21.1177 14.8071 21.0182 14.9466Z"
+                      fill="white"
+                    />
+                    <path
+                      d="M16.5 4.125C8.52716 4.125 2.06251 10.5832 2.06251 18.5561C2.05762 22.0835 3.34902 25.4898 5.69123 28.1273C5.76212 28.2047 5.82658 28.282 5.89748 28.3529C6.05 28.5181 6.23515 28.6497 6.4412 28.7395C6.64725 28.8294 6.86971 28.8755 7.0945 28.8749C7.31928 28.8743 7.54149 28.827 7.74706 28.736C7.95262 28.6451 8.13706 28.5124 8.28869 28.3465C9.3338 27.2107 10.6032 26.3041 12.0165 25.684C13.4299 25.0638 14.9566 24.7437 16.5 24.7437C18.0435 24.7437 19.5701 25.0638 20.9835 25.684C22.3969 26.3041 23.6662 27.2107 24.7113 28.3465C24.863 28.5124 25.0474 28.6451 25.253 28.736C25.4585 28.827 25.6808 28.8743 25.9055 28.8749C26.1303 28.8755 26.3528 28.8294 26.5588 28.7395C26.7649 28.6497 26.95 28.5181 27.1026 28.3529L27.3088 28.1273C29.651 25.4898 30.9424 22.0835 30.9375 18.5561C30.9375 10.5832 24.4729 4.125 16.5 4.125Z"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M16.5 8.25V10.3125M26.8125 18.5625H24.75M8.25 18.5625H6.1875M10.6663 12.7288L9.20777 11.2703M22.3337 12.7288L23.7922 11.2703"
+                      stroke="white"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+              </header>
+              <div className="w-full">
+                <Slider defaultValue={[currentTime]} max={duration} step={1} />
+              </div>
+              <div className="flex flex-row gap-4 w-fit">
+                <div className=" bg-white/20  h-[54px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <p>Info</p>
+                </div>
+                <div className=" bg-white/20  h-[54px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <p>InSight</p>
+                </div>
+                <div className=" bg-white/20  h-[54px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <p>Continue Watching</p>
+                </div>
+              </div>
+            </div>
+          </>
         ) : null}
       </div>
     </div>
