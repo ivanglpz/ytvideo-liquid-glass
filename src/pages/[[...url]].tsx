@@ -269,8 +269,8 @@ const AppleStyleYouTubePlayer = () => {
       <div
         className={
           showUI
-            ? "absolute inset-0 z-40 flex flex-col h-full justify-between items-start p-6 bg-black/60"
-            : "absolute inset-0 z-40 flex flex-col h-full justify-between items-center p-6"
+            ? "absolute inset-0 z-40 flex flex-col h-full justify-between items-start p-4 bg-black/60"
+            : "absolute inset-0 z-40 flex flex-col h-full justify-between items-center p-4"
         }
         onClick={(e) => {
           if (e.target === e.currentTarget) {
@@ -280,7 +280,15 @@ const AppleStyleYouTubePlayer = () => {
       >
         {showUI ? (
           <>
-            <div className="flex flex-row justify-between w-full">
+            <div
+              id="header"
+              className="flex flex-row justify-between w-full"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setShowUI((prev) => !prev);
+                }
+              }}
+            >
               <section className="  top-10  h-[54px]  left-10 flex flex-row gap-4">
                 <button className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <svg
@@ -392,7 +400,15 @@ const AppleStyleYouTubePlayer = () => {
               </section>
             </div>
 
-            <div className="flex flex-row w-full justify-center gap-12">
+            <div
+              id="play-pause"
+              className="flex flex-row w-full justify-center gap-12"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setShowUI((prev) => !prev);
+                }
+              }}
+            >
               <button
                 onClick={togglePlay}
                 className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
@@ -477,7 +493,14 @@ const AppleStyleYouTubePlayer = () => {
               </button>
             </div>
             <div className="flex flex-col w-full gap-6">
-              <header className="flex flex-row justify-between">
+              <header
+                className="flex flex-row justify-between"
+                onClick={(e) => {
+                  if (e.target === e.currentTarget) {
+                    setShowUI((prev) => !prev);
+                  }
+                }}
+              >
                 <div>
                   <p className="text-white">You Tube Liquid Glass</p>
                   <h1 className="font-bold text-xl text-white">{title}</h1>
@@ -545,15 +568,22 @@ const AppleStyleYouTubePlayer = () => {
                   step={1}
                 />
               </div>
-              <div className="flex flex-row gap-4 w-fit">
-                <div className=" bg-white/20  h-[54px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
-                  <p>Info</p>
+              <div
+                className="flex flex-row gap-4 w-fit"
+                onClick={(e) => {
+                  if (e.target === e.currentTarget) {
+                    setShowUI((prev) => !prev);
+                  }
+                }}
+              >
+                <div className=" bg-white/20  h-[45px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <p className="text-sm">Info</p>
                 </div>
-                <div className=" bg-white/20  h-[54px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
-                  <p>InSight</p>
+                <div className=" bg-white/20  h-[45px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <p className="text-sm">InSight</p>
                 </div>
-                <div className=" bg-white/20  h-[54px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
-                  <p>Continue Watching</p>
+                <div className=" bg-white/20  h-[45px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <p className="text-sm">Continue Watching</p>
                 </div>
               </div>
             </div>
