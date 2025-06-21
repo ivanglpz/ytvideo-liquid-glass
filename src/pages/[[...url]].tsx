@@ -122,6 +122,7 @@ const AppleStyleYouTubePlayer = () => {
   }, []);
   const [ready, setReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showUI, setShowUI] = useState(true);
   const [duration, setDuration] = useState<number | null>(null);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [title, setTitle] = useState<string | null>(null);
@@ -234,14 +235,26 @@ const AppleStyleYouTubePlayer = () => {
         className="h-full w-full bg-black select-none pointer-events-none"
       />
       {initialPreview ? (
-        <div className="absolute bg-black w-full h-full">
-          <YouTubeEmbed
-            videoid={videoID}
-            height={100}
-            params={`controls=0&modestbranding=1&rel=0&autoplay=0&loop=1&playlist=${videoID}`}
-            width={100}
-            style="height:100%; width:100%"
-          />
+        <div className="absolute flex flex-col bg-black w-full h-dvh">
+          <style>{`
+        lite-youtube {
+          max-width: 100% !important;
+          width: 100vw !important;
+          height: 100vh !important;
+        }
+        lite-youtube iframe {
+          width: 100% !important;
+          height: 100% !important;
+        }
+      `}</style>
+
+          <div style={{ zIndex: 0, width: "100%" }}>
+            <YouTubeEmbed
+              videoid={videoID}
+              params="controls=0&modestbranding=1&rel=0"
+              style="width: 100vw; height: 100vh; border: none; display: block; pointer-events: none"
+            />
+          </div>
         </div>
       ) : null}
       <div className="absolute  inset-0 flex flex-col justify-center items-center p-4 bg-black/60 pointer-events-none">
@@ -376,7 +389,7 @@ const AppleStyleYouTubePlayer = () => {
           </button>
           <button
             onClick={togglePlay}
-            className=" bg-white/20 scale-160 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
+            className=" bg-white/20 scale-180 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
           >
             {isPlaying ? (
               <svg
