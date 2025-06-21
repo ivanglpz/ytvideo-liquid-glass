@@ -178,19 +178,19 @@ export default function AppleStyleYouTubePlayer() {
   };
 
   return (
-    <div className="relative w-full max-w-2xl aspect-video mx-auto">
-      <div ref={iframeRef} className="w-full h-full" />
+    <div className="relative flex flex-col bg-red-400 h-screen w-screen">
+      <div ref={iframeRef} className="h-full w-full bg-black" />
 
-      <div className="absolute inset-0 flex flex-col justify-end items-center p-4 bg-black/10 pointer-events-none">
+      <div className="absolute inset-0 flex flex-col justify-end items-center p-4 bg-black/30 pointer-events-none">
         {duration !== null && (
-          <div className="absolute top-2 right-2 bg-black/60 text-white text-sm px-3 py-1 rounded pointer-events-auto">
+          <div className="absolute top-2 right-2 bg-black/80 text-white text-sm px-3 py-1 rounded pointer-events-auto">
             Duración: {formatDuration(duration)}
           </div>
         )}
 
         <button
           onClick={togglePlay}
-          className="mt-auto bg-white/10 text-white px-6 py-2 rounded-full border border-white/30 hover:bg-white/20 transition pointer-events-auto"
+          className="mt-auto bg-white/20 text-white px-6 py-2 rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
         >
           {isPlaying ? "⏸ Pausar" : "▶️ Reproducir"}
         </button>
