@@ -210,7 +210,6 @@ const AppleStyleYouTubePlayer = () => {
     });
   };
   useEffect(() => {
-    if (!isLandscape) return;
     if (!window.YT || !window.YT.Player) {
       loadYouTubeAPI();
       window.onYouTubeIframeAPIReady = initPlayer;
