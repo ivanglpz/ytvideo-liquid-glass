@@ -6,8 +6,9 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 
+import SeoComponent from "@/components/seo";
+import { GetServerSideProps } from "next";
 import { Inter } from "next/font/google";
-
 const geistSans = Inter({
   variable: "--font-inter-sans",
   subsets: ["latin"],
@@ -107,13 +108,73 @@ declare global {
   }
 }
 
+async function getYouTubeOEmbed(videoId: string) {
+  try {
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`
+    );
+    const data = await response.json();
+
+    return {
+      title: data.title,
+      authorName: data.author_name,
+      thumbnailUrl: data.thumbnail_url,
+    };
+  } catch (error) {
+    console.error("Error fetching oEmbed data:", error);
+    return null;
+  }
+}
+
+function getYouTubeThumbnail(videoId: string, quality = "maxresdefault") {
+  // const qualities = [
+  //   "maxresdefault", // 1280x720
+  //   "sddefault", // 640x480
+  //   "hqdefault", // 480x360
+  //   "mqdefault", // 320x180
+  //   "default", // 120x90
+  // ];
+
+  return `https://img.youtube.com/vi/${videoId}/${quality}.jpg`;
+}
+
+type Props = {
+  // Define los props que retornas
+  videoId: string;
+  thumbnailUrl: string;
+  title: string;
+  authorName: string;
+};
+
+// En tu componente Next.js
+export const getServerSideProps: GetServerSideProps<Props> = async ({
+  req,
+}) => {
+  const rawUrl = req.url ?? "";
+
+  const ID = getYouTubeID(rawUrl);
+  const videoID = typeof ID === "string" ? ID : "i-J5xW2ioHg";
+
+  // const videoId = query.v || "defaultVideoId";
+  const thumbnailUrl = getYouTubeThumbnail(videoID);
+  const oEmbedData = await getYouTubeOEmbed(videoID);
+
+  return {
+    props: {
+      videoId: videoID,
+      thumbnailUrl,
+      title: oEmbedData?.title || "Video sin título",
+      authorName: oEmbedData?.authorName || "",
+    },
+  };
+};
+
 const AppleStyleYouTubePlayer = () => {
   const iframeRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const rafId = useRef<number | null>(null);
   const router = useRouter();
 
-  console.log(router);
   const ID = router?.query?.v ?? getYouTubeID(router?.asPath);
   const videoID = typeof ID === "string" ? ID : "i-J5xW2ioHg";
   const [initialPreview, setinitialPreview] = useState(true);
@@ -694,6 +755,17 @@ const PreviewVideo = dynamic(Promise.resolve(AppleStyleYouTubePlayer), {
   ssr: false,
 });
 
-export default function Page() {
-  return <PreviewVideo />;
+export default function Page(props: Props) {
+  return (
+    <>
+      <SeoComponent
+        title={`${props?.title} with Liquid Glass Effect`}
+        image={props?.thumbnailUrl}
+        content={`liquid glass, YouTube visual effects, ${props?.authorName}, ${props?.title}`}
+        description={`Watch how ${props?.authorName} transforms "${props?.title}" into a visually stunning journey using Liquid Glass.`}
+      />
+
+      <PreviewVideo />
+    </>
+  );
 }
