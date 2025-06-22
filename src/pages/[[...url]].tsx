@@ -258,25 +258,25 @@ const AppleStyleYouTubePlayer = () => {
   //   return `${mins}:${secs.toString().padStart(2, "0")}`;
   // };
 
-  if (!isLandscape) {
-    return (
-      <div
-        style={{
-          height: "100vh",
-          width: "100vw",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          background: "black",
-          color: "white",
-          textAlign: "center",
-          padding: 20,
-        }}
-      >
-        Please rotate your device to landscape orientation to continue.
-      </div>
-    );
-  }
+  // if (!isLandscape) {
+  //   return (
+  //     <div
+  //       style={{
+  //         height: "100vh",
+  //         width: "100vw",
+  //         display: "flex",
+  //         justifyContent: "center",
+  //         alignItems: "center",
+  //         background: "black",
+  //         color: "white",
+  //         textAlign: "center",
+  //         padding: 20,
+  //       }}
+  //     >
+  //       Please rotate your device to landscape orientation to continue.
+  //     </div>
+  //   );
+  // }
   return (
     <div
       className={`${geistSans.className} relative flex flex-col h-screen w-screen`}
@@ -299,7 +299,12 @@ const AppleStyleYouTubePlayer = () => {
         }
       `}</style>
 
-          <div style={{ zIndex: 0, width: "100%" }}>
+          <div
+            style={{
+              zIndex: 0,
+              width: "100%",
+            }}
+          >
             <YouTubeEmbed
               videoid={videoID}
               params="controls=0&modestbranding=1&rel=0"
