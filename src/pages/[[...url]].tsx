@@ -290,7 +290,12 @@ const AppleStyleYouTubePlayer = () => {
               }}
             >
               <section className="  top-10  h-[54px]  left-10 flex flex-row gap-4">
-                <button className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <button
+                  onClick={() => {
+                    setShowUI((prev) => !prev);
+                  }}
+                  className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
+                >
                   <svg
                     width="20"
                     height="20"
