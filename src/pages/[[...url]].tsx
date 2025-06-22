@@ -12,7 +12,7 @@ const geistSans = Inter({
   variable: "--font-inter-sans",
   subsets: ["latin"],
 });
-
+const SEEK_SECONDS = 10;
 type YouTubePlayer = {
   playVideo: () => void;
   pauseVideo: () => void;
@@ -110,7 +110,7 @@ const AppleStyleYouTubePlayer = () => {
   const router = useRouter();
 
   const videoID =
-    typeof router?.query?.v === "string" ? router?.query?.v : "HK6y8DAPN_0";
+    typeof router?.query?.v === "string" ? router?.query?.v : "ZHgyQGoeaB0";
   const [initialPreview, setinitialPreview] = useState(true);
   const [, setIsLandscape] = useState(
     window.matchMedia("(orientation: landscape)").matches
@@ -251,31 +251,6 @@ const AppleStyleYouTubePlayer = () => {
     }
   };
 
-  // const formatDuration = (seconds: number): string => {
-  //   const mins = Math.floor(seconds / 60);
-  //   const secs = Math.floor(seconds % 60);
-  //   return `${mins}:${secs.toString().padStart(2, "0")}`;
-  // };
-
-  // if (!isLandscape) {
-  //   return (
-  //     <div
-  //       style={{
-  //         height: "100vh",
-  //         width: "100vw",
-  //         display: "flex",
-  //         justifyContent: "center",
-  //         alignItems: "center",
-  //         background: "black",
-  //         color: "white",
-  //         textAlign: "center",
-  //         padding: 20,
-  //       }}
-  //     >
-  //       Please rotate your device to landscape orientation to continue.
-  //     </div>
-  //   );
-  // }
   return (
     <div
       className={`${geistSans.className} relative flex flex-col h-screen w-screen`}
@@ -503,7 +478,13 @@ const AppleStyleYouTubePlayer = () => {
               }}
             >
               <button
-                onClick={togglePlay}
+                id="control-before-10-seconds"
+                onClick={() => {
+                  if (playerRef.current && ready) {
+                    playerRef.current.seekTo(currentTime - SEEK_SECONDS, true);
+                    setinitialPreview(false);
+                  }
+                }}
                 className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
               >
                 <svg
@@ -522,6 +503,7 @@ const AppleStyleYouTubePlayer = () => {
                 </svg>
               </button>
               <button
+                id="control-play-pause"
                 onClick={togglePlay}
                 className=" bg-white/20 scale-160 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
               >
@@ -560,7 +542,13 @@ const AppleStyleYouTubePlayer = () => {
                 )}
               </button>
               <button
-                onClick={togglePlay}
+                id="control-after-10-seconds"
+                onClick={() => {
+                  if (playerRef.current && ready) {
+                    playerRef.current.seekTo(currentTime + SEEK_SECONDS, true);
+                    setinitialPreview(false);
+                  }
+                }}
                 className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
               >
                 <svg
