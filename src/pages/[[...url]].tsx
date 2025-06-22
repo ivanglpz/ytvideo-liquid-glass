@@ -304,7 +304,7 @@ const AppleStyleYouTubePlayer = () => {
       <div
         className={
           showUI
-            ? "absolute inset-0 z-40 flex flex-col h-full justify-between items-start p-4 bg-black/60"
+            ? "absolute inset-0 z-40 flex flex-col h-full justify-between items-start p-4 bg-black/10"
             : "absolute inset-0 z-40 flex flex-col h-full justify-between items-center p-4"
         }
         onClick={(e) => {
