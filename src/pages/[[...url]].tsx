@@ -492,7 +492,7 @@ const AppleStyleYouTubePlayer = () => {
                 </svg>
               </button>
             </div>
-            <div className="flex flex-col w-full gap-6 pb-5">
+            <div className="flex flex-col w-full gap-6 pb-4">
               <header
                 className="flex flex-row justify-between"
                 onClick={(e) => {
