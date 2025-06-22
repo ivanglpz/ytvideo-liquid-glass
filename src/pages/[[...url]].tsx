@@ -402,7 +402,7 @@ const AppleStyleYouTubePlayer = () => {
 
             <div
               id="play-pause"
-              className="flex flex-row w-full justify-center gap-12"
+              className="flex flex-row w-full justify-center gap-12 mt-6"
               onClick={(e) => {
                 if (e.target === e.currentTarget) {
                   setShowUI((prev) => !prev);
@@ -492,7 +492,7 @@ const AppleStyleYouTubePlayer = () => {
                 </svg>
               </button>
             </div>
-            <div className="flex flex-col w-full gap-6">
+            <div className="flex flex-col w-full gap-6 pb-5">
               <header
                 className="flex flex-row justify-between"
                 onClick={(e) => {
@@ -562,11 +562,7 @@ const AppleStyleYouTubePlayer = () => {
                 </div>
               </header>
               <div className="w-full">
-                <Slider
-                  defaultValue={[currentTime]}
-                  max={Number(duration)}
-                  step={1}
-                />
+                <Slider value={[currentTime]} max={Number(duration)} step={1} />
               </div>
               <div
                 className="flex flex-row gap-4 w-fit"
@@ -576,13 +572,13 @@ const AppleStyleYouTubePlayer = () => {
                   }
                 }}
               >
-                <div className=" bg-white/20  h-[45px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className=" bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <p className="text-sm">Info</p>
                 </div>
-                <div className=" bg-white/20  h-[45px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className=" bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <p className="text-sm">InSight</p>
                 </div>
-                <div className=" bg-white/20  h-[45px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className=" bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <p className="text-sm">Continue Watching</p>
                 </div>
               </div>
