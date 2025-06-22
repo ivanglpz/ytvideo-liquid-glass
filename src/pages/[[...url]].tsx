@@ -262,11 +262,11 @@ const AppleStyleYouTubePlayer = () => {
 
   return (
     <div
-      className={`${geistSans.className} relative flex flex-col h-screen w-screen`}
+      className={`${geistSans.className} relative flex flex-col h-dvh w-dvw`}
     >
       <div
         ref={iframeRef}
-        className="h-full w-full bg-black select-none pointer-events-none"
+        className="h-dvh w-dvw bg-black select-none pointer-events-none"
       />
       {initialPreview ? (
         <div className="absolute flex flex-col bg-black w-full h-dvh">
