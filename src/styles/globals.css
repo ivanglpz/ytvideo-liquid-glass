@@ -135,3 +135,26 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+.background {
+  background: linear-gradient(-45deg, #3a1c71, #d76d77, #ffaf7b, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.glass {
+  backdrop-filter: blur(4px) saturate(160%);
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}

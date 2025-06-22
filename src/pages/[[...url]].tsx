@@ -324,7 +324,7 @@ const AppleStyleYouTubePlayer = () => {
                   onClick={() => {
                     setShowUI((prev) => !prev);
                   }}
-                  className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
+                  className="glass bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
                 >
                   <svg
                     width="20"
@@ -340,7 +340,7 @@ const AppleStyleYouTubePlayer = () => {
                     />
                   </svg>
                 </button>
-                <div className=" hidden sm:hidden [@media(orientation:landscape)]:flex  lg:flex bg-white/20 text-white px-5 gap-4  justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className="glass hidden sm:hidden [@media(orientation:landscape)]:flex  lg:flex bg-white/20 text-white px-5 gap-4  justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <button className="flex justify-center items-center rounded-full  transition">
                     <svg
                       width="33"
@@ -398,7 +398,7 @@ const AppleStyleYouTubePlayer = () => {
                 </div>
               </section>
               <section className="  top-10 right-10">
-                <div className="bg-white/20 h-[54px] min-w-[13rem] p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className="glass bg-white/20 h-[54px] min-w-[13rem] p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <Slider
                     value={[isMuted ? 0 : volume]}
                     max={100}
@@ -494,7 +494,7 @@ const AppleStyleYouTubePlayer = () => {
                     setinitialPreview(false);
                   }
                 }}
-                className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
+                className="glass bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
               >
                 <svg
                   width="20"
@@ -514,7 +514,7 @@ const AppleStyleYouTubePlayer = () => {
               <button
                 id="control-play-pause"
                 onClick={togglePlay}
-                className=" bg-white/20 scale-160 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
+                className="glass bg-white/20 scale-160 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
               >
                 {isPlaying ? (
                   <svg
@@ -558,7 +558,7 @@ const AppleStyleYouTubePlayer = () => {
                     setinitialPreview(false);
                   }
                 }}
-                className=" bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
+                className="glass bg-white/20 text-white p-4 flex justify-center items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto"
               >
                 <svg
                   width="20"
@@ -595,7 +595,7 @@ const AppleStyleYouTubePlayer = () => {
                   <p className="text-white">YouTube Liquid Glass</p>
                   <h1 className="font-bold text-xl text-white">{title}</h1>
                 </div>
-                <div className=" w-fit bg-white/20  h-[54px] min-w-[12rem]  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className="glass w-fit bg-white/20  h-[54px] min-w-[12rem]  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <svg
                     width="25"
                     height="25"
@@ -667,13 +667,13 @@ const AppleStyleYouTubePlayer = () => {
                   }
                 }}
               >
-                <div className=" bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className="glass bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <p className="text-sm">Info</p>
                 </div>
-                <div className=" bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className="glass bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <p className="text-sm">InSight</p>
                 </div>
-                <div className=" bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className="glass bg-white/20  h-[40px] w-fit  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <p className="text-sm">Continue Watching</p>
                 </div>
               </div>
