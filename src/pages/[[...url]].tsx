@@ -356,7 +356,7 @@ const AppleStyleYouTubePlayer = () => {
                     />
                   </svg>
                 </button>
-                <div className=" hidden sm:hidden lg:flex bg-white/20 text-white px-5 gap-4  justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className=" hidden sm:hidden [@media(orientation:landscape)]:flex  lg:flex bg-white/20 text-white px-5 gap-4  justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <button className="flex justify-center items-center rounded-full  transition">
                     <svg
                       width="33"
