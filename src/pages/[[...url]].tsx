@@ -651,7 +651,7 @@ const AppleStyleYouTubePlayer = () => {
                   </svg>
                 </div>
               </header>
-              <div className="w-full">
+              <div className="w-full cursor-pointer">
                 <Slider
                   value={[currentTime]}
                   max={Number(duration)}
