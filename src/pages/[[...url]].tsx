@@ -112,7 +112,7 @@ const AppleStyleYouTubePlayer = () => {
   const videoID =
     typeof router?.query?.v === "string" ? router?.query?.v : "HK6y8DAPN_0";
   const [initialPreview, setinitialPreview] = useState(true);
-  const [isLandscape, setIsLandscape] = useState(
+  const [, setIsLandscape] = useState(
     window.matchMedia("(orientation: landscape)").matches
   );
 
@@ -216,7 +216,7 @@ const AppleStyleYouTubePlayer = () => {
     } else {
       initPlayer();
     }
-  }, [isLandscape, videoID]);
+  }, [videoID]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -328,7 +328,7 @@ const AppleStyleYouTubePlayer = () => {
           <>
             <div
               id="header"
-              className="flex flex-row justify-between w-full"
+              className="flex flex-row justify-between w-full "
               onClick={(e) => {
                 if (e.target === e.currentTarget) {
                   setShowUI((prev) => !prev);
@@ -356,6 +356,62 @@ const AppleStyleYouTubePlayer = () => {
                     />
                   </svg>
                 </button>
+                <div className=" hidden sm:hidden lg:flex bg-white/20 text-white px-5 gap-4  justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                  <button className="flex justify-center items-center rounded-full  transition">
+                    <svg
+                      width="33"
+                      height="33"
+                      viewBox="0 0 33 33"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M25.5 17.625H17.25C16.4216 17.625 15.75 18.2966 15.75 19.125V23.625C15.75 24.4534 16.4216 25.125 17.25 25.125H25.5C26.3284 25.125 27 24.4534 27 23.625V19.125C27 18.2966 26.3284 17.625 25.5 17.625Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M13.5 11.624V14.3135L10.2802 11.0938L9.21974 12.1543L12.4395 15.374H9.74999V16.874H15V11.624H13.5Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M14.25 20.6231H7.5C7.10218 20.6231 6.72064 20.465 6.43934 20.1837C6.15804 19.9024 6 19.5209 6 19.1231V9.37305C6 8.97522 6.15804 8.59369 6.43934 8.31239C6.72064 8.03108 7.10218 7.87305 7.5 7.87305H24C24.3978 7.87305 24.7794 8.03108 25.0607 8.31239C25.342 8.59369 25.5 8.97522 25.5 9.37305V16.1231H24V9.37305H7.5V19.1231H14.25V20.6231Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </button>
+                  <button className="flex justify-center items-center rounded-full  transition">
+                    <svg
+                      width="33"
+                      height="33"
+                      viewBox="0 0 33 33"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M9.04301 9.32787L23.8889 9.4268V20.3772H20.7222V22.4282H26V7.55859H7V22.4282H12.2778V20.3772H9.11111L9.04301 9.32787Z"
+                        fill="white"
+                      />
+                      <path
+                        d="M20.7542 25.4427L16.2107 18.834L11.6673 25.4427H20.7542Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </button>
+                  <button className="flex justify-center items-center rounded-full  transition">
+                    <svg
+                      width="33"
+                      height="33"
+                      viewBox="0 0 33 33"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M15.7488 6.30743C15.9481 6.11058 16.2183 6 16.5 6C16.7817 6 17.0519 6.11058 17.2512 6.30743L20.4387 9.45746C20.6322 9.6555 20.7393 9.92073 20.7369 10.196C20.7345 10.4714 20.6227 10.7347 20.4257 10.9294C20.2287 11.1241 19.9623 11.2345 19.6837 11.2369C19.4051 11.2393 19.1367 11.1334 18.9363 10.9422L17.5625 9.58451V19.6499C17.5625 19.9284 17.4506 20.1955 17.2513 20.3924C17.052 20.5893 16.7818 20.6999 16.5 20.6999C16.2182 20.6999 15.948 20.5893 15.7487 20.3924C15.5494 20.1955 15.4375 19.9284 15.4375 19.6499V9.58451L14.0637 10.9422C13.8633 11.1334 13.5949 11.2393 13.3163 11.2369C13.0377 11.2345 12.7713 11.1241 12.5743 10.9294C12.3773 10.7347 12.2655 10.4714 12.2631 10.196C12.2607 9.92073 12.3678 9.6555 12.5613 9.45746L15.7488 6.30743ZM8 15.4499C8 14.8929 8.22388 14.3588 8.6224 13.9649C9.02091 13.5711 9.56141 13.3499 10.125 13.3499H12.25C12.5318 13.3499 12.802 13.4605 13.0013 13.6574C13.2006 13.8543 13.3125 14.1214 13.3125 14.3999C13.3125 14.6783 13.2006 14.9454 13.0013 15.1423C12.802 15.3393 12.5318 15.4499 12.25 15.4499H10.125V24.9H22.875V15.4499H20.75C20.4682 15.4499 20.198 15.3393 19.9987 15.1423C19.7994 14.9454 19.6875 14.6783 19.6875 14.3999C19.6875 14.1214 19.7994 13.8543 19.9987 13.6574C20.198 13.4605 20.4682 13.3499 20.75 13.3499H22.875C23.4386 13.3499 23.9791 13.5711 24.3776 13.9649C24.7761 14.3588 25 14.8929 25 15.4499V24.9C25 25.4569 24.7761 25.9911 24.3776 26.3849C23.9791 26.7787 23.4386 27 22.875 27H10.125C9.56141 27 9.02091 26.7787 8.6224 26.3849C8.22388 25.9911 8 25.4569 8 24.9V15.4499Z"
+                        fill="white"
+                      />
+                    </svg>
+                  </button>
+                </div>
               </section>
               <section className="  top-10 right-10">
                 <div className="bg-white/20 h-[54px] min-w-[13rem] p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
@@ -395,8 +451,8 @@ const AppleStyleYouTubePlayer = () => {
                     ) : (
                       // Tu ícono de volumen actual
                       <svg
-                        width="33"
-                        height="33"
+                        width="20"
+                        height="20"
                         viewBox="0 0 33 33"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -531,7 +587,7 @@ const AppleStyleYouTubePlayer = () => {
             </div>
             <div className="flex flex-col w-full gap-6 pb-4">
               <header
-                className="flex flex-row justify-between"
+                className="flex [@media(orientation:portrait)]:flex-col [@media(orientation:landscape)]:flex-row [@media(orientation:landscape)]:justify-between justify-between flex-wrap gap-4 sm:justify-end lg:justify-between"
                 onClick={(e) => {
                   if (e.target === e.currentTarget) {
                     setShowUI((prev) => !prev);
@@ -539,10 +595,10 @@ const AppleStyleYouTubePlayer = () => {
                 }}
               >
                 <div>
-                  <p className="text-white">You Tube Liquid Glass</p>
+                  <p className="text-white">YouTube Liquid Glass</p>
                   <h1 className="font-bold text-xl text-white">{title}</h1>
                 </div>
-                <div className=" bg-white/20  h-[54px] min-w-[12rem]  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
+                <div className=" w-fit bg-white/20  h-[54px] min-w-[12rem]  p-2 text-white px-5 gap-4 flex justify-between items-center rounded-full border border-white/40 hover:bg-white/40 transition pointer-events-auto">
                   <svg
                     width="25"
                     height="25"
