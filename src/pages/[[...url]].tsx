@@ -1,7 +1,7 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { Slider } from "@/components/ui/slider";
-import { YouTubeEmbed } from "@next/third-parties/google";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
@@ -169,7 +169,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({
   };
 };
 
-const AppleStyleYouTubePlayer = () => {
+const AppleStyleYouTubePlayer = (props: Props) => {
   const iframeRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const rafId = useRef<number | null>(null);
@@ -336,30 +336,11 @@ const AppleStyleYouTubePlayer = () => {
       />
       {initialPreview ? (
         <div className="absolute flex flex-col bg-black w-full h-dvh">
-          <style>{`
-        lite-youtube {
-          max-width: 100% !important;
-          width: 100vw !important;
-          height: 100vh !important;
-        }
-        lite-youtube iframe {
-          width: 100% !important;
-          height: 100% !important;
-        }
-      `}</style>
-
-          <div
-            style={{
-              zIndex: 0,
-              width: "100%",
-            }}
-          >
-            <YouTubeEmbed
-              videoid={videoID}
-              params="controls=0&modestbranding=1&rel=0"
-              style="width: 100vw; height: 100vh; border: none; display: block; pointer-events: none"
-            />
-          </div>
+          <img
+            src={props?.thumbnailUrl}
+            className="h-full w-full object-contain"
+            alt="preview-video"
+          />
         </div>
       ) : null}
       <div
@@ -765,7 +746,7 @@ export default function Page(props: Props) {
         description={`Watch how ${props?.authorName} transforms "${props?.title}" into a visually stunning journey using Liquid Glass.`}
       />
 
-      <PreviewVideo />
+      <PreviewVideo {...props} />
     </>
   );
 }
