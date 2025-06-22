@@ -250,6 +250,15 @@ const AppleStyleYouTubePlayer = () => {
       setinitialPreview(false);
     }
   };
+  const handleSeek = (value: number[]) => {
+    const newTime = value[0];
+
+    if (playerRef.current && ready) {
+      playerRef.current.seekTo(newTime, true); // true para que lo haga de inmediato
+      setCurrentTime(newTime);
+      setinitialPreview(false);
+    }
+  };
 
   return (
     <div
@@ -643,7 +652,12 @@ const AppleStyleYouTubePlayer = () => {
                 </div>
               </header>
               <div className="w-full">
-                <Slider value={[currentTime]} max={Number(duration)} step={1} />
+                <Slider
+                  value={[currentTime]}
+                  max={Number(duration)}
+                  step={1}
+                  onValueChange={handleSeek}
+                />
               </div>
               <div
                 className="flex flex-row gap-4 w-fit"
