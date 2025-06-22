@@ -740,7 +740,7 @@ export default function Page(props: Props) {
   return (
     <>
       <SeoComponent
-        title={`${props?.title} with Liquid Glass Effect`}
+        title={`${props?.title} - Liquid Glass `}
         image={props?.thumbnailUrl}
         content={`liquid glass, YouTube visual effects, ${props?.authorName}, ${props?.title}`}
         description={`Watch how ${props?.authorName} transforms "${props?.title}" into a visually stunning journey using Liquid Glass.`}
