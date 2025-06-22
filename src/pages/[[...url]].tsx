@@ -69,6 +69,10 @@ type YouTubePlayer = {
   hideVideoInfo: () => void;
 };
 
+function getYouTubeID(url: string) {
+  const match = url.match(/(?:youtu\.be\/|v=)([a-zA-Z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
 type PlayerOptions = {
   videoId: string;
   playerVars?: {
@@ -109,8 +113,9 @@ const AppleStyleYouTubePlayer = () => {
   const rafId = useRef<number | null>(null);
   const router = useRouter();
 
-  const videoID =
-    typeof router?.query?.v === "string" ? router?.query?.v : "ZHgyQGoeaB0";
+  console.log(router);
+  const ID = router?.query?.v ?? getYouTubeID(router?.asPath);
+  const videoID = typeof ID === "string" ? ID : "ZHgyQGoeaB0";
   const [initialPreview, setinitialPreview] = useState(true);
   const [, setIsLandscape] = useState(
     window.matchMedia("(orientation: landscape)").matches
