@@ -115,7 +115,7 @@ const AppleStyleYouTubePlayer = () => {
 
   console.log(router);
   const ID = router?.query?.v ?? getYouTubeID(router?.asPath);
-  const videoID = typeof ID === "string" ? ID : "ZHgyQGoeaB0";
+  const videoID = typeof ID === "string" ? ID : "i-J5xW2ioHg";
   const [initialPreview, setinitialPreview] = useState(true);
   const [, setIsLandscape] = useState(
     window.matchMedia("(orientation: landscape)").matches
